@@ -1,0 +1,40 @@
+[package]
+name = "rustonic-scanner"
+description = "Finds VST3 and CLAP plugins and checks that they load, in a separate process"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+license = "MIT"
+authors = ["Ehsan Asgharzadeh"]
+repository = "https://github.com/eulercodes/RustonicScanner"
+homepage = "https://github.com/eulercodes/RustonicScanner"
+readme = "README.md"
+keywords = ["vst3", "clap", "audio", "plugin", "scanner"]
+categories = ["multimedia::audio", "command-line-utilities"]
+
+[lib]
+name = "rustonic_scanner"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rustonic-scanner"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+libloading = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

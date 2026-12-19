@@ -1,0 +1,40 @@
+name: Bug report
+description: A plugin is scanned wrongly, or the scanner fails
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin
+      description: Name, vendor, version and format (VST3 or CLAP).
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [Windows, Linux, macOS]
+    validations:
+      required: true
+  - type: input
+    id: cpu
+    attributes:
+      label: CPU architecture and OS version
+      placeholder: x86_64, Windows 11 23H2
+  - type: input
+    id: version
+    attributes:
+      label: Scanner version
+      description: Output of `rustonic-scanner --version`.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output of `rustonic-scanner scan --no-cache`
+      render: shell
