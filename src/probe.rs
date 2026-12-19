@@ -44,7 +44,7 @@ pub fn probe_binary(binary: &Path, format: Format) -> ProbeResult {
     name.push(0);
 
     // SAFETY: we only check that the symbol exists. We never call or dereference it.
-    let found = unsafe { library.get::<*const c_void>(&name) }.is_ok();
+    let found = unsafe { library.get::<*const c_void>(name.as_slice()) }.is_ok();
     drop(library);
 
     if found {
